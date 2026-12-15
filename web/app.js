@@ -1,6 +1,6 @@
 /* Anime News PWA - AniList + Kitsu + ANN (via Vercel function) */
-const API='https://graphql.anilist.co';
-const KITSU='https://kitsu.io/api/edge/anime';
+const API='/api/anilist';
+const KITSU='/api/kitsu';
 const LS='animeNews.tracked.v1';
 let tracked=load(LS,[]);
 const DATA={airing:[],next:[],upcoming:[],seasons:[],dub:[]};
@@ -16,9 +16,16 @@ function dateNum(d){return d?.year?d.year*10000+(d.month||1)*100+(d.day||1):0;}
 function startTs(d){if(!d?.year)return 0;return Math.floor(Date.parse(`${d.year}-${String(d.month||1).padStart(2,'0')}-${String(d.day||1).padStart(2,'0')}T00:00:00Z`)/1000);}
 
 async function gql(q,vars={}){
-  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:q,variables:vars})});
-  if(!r.ok)throw new Error('AniList '+r.status);
-  const j=await r.json();if(j.errors)throw new Error(j.errors[0].message);return j.data;
+  let lastErr;
+  for(let attempt=0;attempt<2;attempt++){
+    try{
+      const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:q,variables:vars})});
+      if(!r.ok){lastErr=new Error('AniList '+r.status);continue;}
+      const j=await r.json();if(j.errors){lastErr=new Error(j.errors[0].message);continue;}
+      return j.data;
+    }catch(e){lastErr=e;}
+  }
+  throw lastErr||new Error('Failed to fetch AniList data');
 }
 async function gqlPages(q,vars,pages){
   let all=[];
@@ -45,7 +52,7 @@ function mergeSources(anilist,kitsu){
 }
 async function kitsuFetch(status){
   try{
-    const u=`${KITSU}?filter[status]=${status}&page[limit]=60&sort=popularityRank`;
+    const u=`${KITSU}?status=${status}`;
     const r=await fetch(u,{headers:{Accept:'application/vnd.api+json'}});
     if(!r.ok)return [];
     const d=await r.json();
