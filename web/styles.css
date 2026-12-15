@@ -37,6 +37,8 @@ h2{font-size:22px;margin:0}h3.section-title{font-size:16px;color:var(--muted);ma
 .news-card{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid #2a2d4a;border-radius:14px;padding:16px;box-shadow:var(--shadow)}
 .news-card h4{margin:0 0 6px;font-size:15px}.news-card .date{color:var(--accent2);font-size:12px;font-weight:700}
 .loading{color:var(--muted);grid-column:1/-1;text-align:center;padding:30px}
+.filterbar{margin:8px 0 14px;display:flex}
+.filter{width:100%;max-width:460px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#2b2e52;border:1px solid #454a78;color:#fff;padding:12px 20px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s;z-index:60;font-size:14px;max-width:90vw}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .hidden{display:none!important}

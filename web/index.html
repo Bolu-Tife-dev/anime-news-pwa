@@ -30,33 +30,37 @@
 <main>
   <section id="tab-airing" class="panel active">
     <div class="panel-head"><h2>Currently airing anime</h2><span id="airing-count" class="count"></span></div>
-    <p class="note">Shows broadcasting right now, sorted by popularity. Countdown is to the next episode.</p>
+    <p class="note">Anime broadcasting right now. Source: AniList + Kitsu (merged, duplicates removed). Countdown is to the next episode.</p>
+    <div class="filterbar"><input class="input filter" data-filter="airing" placeholder="Search airing anime..."></div>
     <div id="airing-list" class="cards"><div class="loading">Loading...</div></div>
   </section>
 
   <section id="tab-next" class="panel">
     <div class="panel-head"><h2>Next episodes airing soon</h2><span id="next-count" class="count"></span></div>
-    <p class="note">The next 7 days of episodes, in airing order.</p>
+    <p class="note">The next 7 days of episodes from AniList, in airing order.</p>
+    <div class="filterbar"><input class="input filter" data-filter="next" placeholder="Search next episodes..."></div>
     <div id="next-list" class="cards"><div class="loading">Loading...</div></div>
   </section>
 
   <section id="tab-upcoming" class="panel">
     <div class="panel-head"><h2>Upcoming new anime</h2><span id="upcoming-count" class="count"></span></div>
-    <p class="note">Announced anime not yet released, soonest first.</p>
+    <p class="note">Announced anime not yet released. Sources: AniList + Kitsu (merged, duplicates removed).</p>
+    <div class="filterbar"><input class="input filter" data-filter="upcoming" placeholder="Search upcoming anime..."></div>
     <div id="upcoming-list" class="cards"><div class="loading">Loading...</div></div>
   </section>
 
   <section id="tab-seasons" class="panel">
     <div class="panel-head"><h2>Upcoming new seasons</h2><span id="seasons-count" class="count"></span></div>
-    <p class="note">Sequels to existing anime that are announced or airing soon.</p>
+    <p class="note">Announced sequels to popular airing anime, with expected release dates.</p>
+    <div class="filterbar"><input class="input filter" data-filter="seasons" placeholder="Search new seasons..."></div>
     <div id="seasons-list" class="cards"><div class="loading">Loading...</div></div>
   </section>
 
   <section id="tab-dub" class="panel">
-    <div class="panel-head"><h2>English dub news</h2><a id="ann-link" class="btn small" href="https://www.animenewsnetwork.com/news/rss.xml" target="_blank" rel="noopener">Open ANN news feed &#8599;</a></div>
-    <p class="note">AniList does not provide dub release dates, so dub announcements come from Anime News Network. Filtered headlines containing "dub" are shown below when the feed is reachable.</p>
-    <div id="dub-list" class="cards"></div>
-    <p id="dub-note" class="hint">If headlines don't load, use the button above — your browser may block the external feed.</p>
+    <div class="panel-head"><h2>English dub news</h2><a id="ann-link" class="btn small" href="https://www.animenewsnetwork.com/news/rss.xml" target="_blank" rel="noopener">Open ANN &#8599;</a></div>
+    <p class="note">Dub announcements from Anime News Network, fetched by the app's server (no CORS problems).</p>
+    <div class="filterbar"><input class="input filter" data-filter="dub" placeholder="Search dub news..."></div>
+    <div id="dub-list" class="cards"><div class="loading">Loading...</div></div>
   </section>
 
   <section id="tab-watched" class="panel">
