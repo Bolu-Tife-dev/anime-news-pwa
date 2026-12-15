@@ -1,7 +1,8 @@
-// Vercel serverless function: fetches ANN RSS server-side (no CORS issue), filters dub headlines.
+// Vercel serverless function: fetches dub anime news server-side (no CORS issue).
+// Source: Google News RSS search for English dub anime announcements.
 const FEEDS = [
-  'https://www.animenewsnetwork.com/news/rss.xml',
-  'https://www.animenewsnetwork.com/interest/rss.xml'
+  'https://news.google.com/rss/search?q=anime+english+dub+cast+release&hl=en-US&gl=US&ceid=US:en',
+  'https://news.google.com/rss/search?q=anime+english+dub+schedule+episode&hl=en-US&gl=US&ceid=US:en'
 ];
 
 function decode(s) {
@@ -29,15 +30,18 @@ export default async function handler(req, res) {
         const blocks = xml.match(/<item>[\s\S]*?<\/item>/gi) || [];
         for (const b of blocks) {
           const title = tag(b, 'title');
-          if (!/\b(dub|dubbed|english cast|english voice|voice cast|english dub)\b/i.test(title)) continue;
+          if (!/\b(dub|dubbed|english cast|english voice|voice cast|english dub|release date)\b/i.test(title)) continue;
           out.push({ title, link: tag(b, 'link'), date: tag(b, 'pubDate'), desc: tag(b, 'description') });
         }
       } catch (e) { /* try next feed */ }
     }
     const seen = new Set();
-    const items = out.filter(i => { const k = i.title.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; })
-                     .slice(0, 40);
-    return res.status(200).json({ items, source: 'Anime News Network' });
+    const items = out.filter(i => {
+      const clean = i.title.replace(/\s*-\s*[^-]+$/, '').trim().toLowerCase();
+      if (seen.has(clean)) return false;
+      seen.add(clean); return true;
+    }).slice(0, 50);
+    return res.status(200).json({ items, source: 'Google News (dub announcements)' });
   } catch (e) {
     return res.status(502).json({ error: e.message, items: [] });
   }
